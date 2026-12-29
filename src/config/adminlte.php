@@ -170,7 +170,7 @@ return [
     'usermenu_enabled' => true,
     'usermenu_header' => false,
     'usermenu_header_class' => 'bg-primary',
-    'usermenu_image' => false,
+    'usermenu_image' => true,
     'usermenu_desc' => false,
     'usermenu_profile_url' => false,
 
@@ -196,12 +196,12 @@ return [
     // The HTTP method spoofed on the logout form. Set it to 'GET' when your
     // logout route is not a POST one, or leave it as null to post the form.
 
-    'logout_method' => null,
+    'logout_method' => 'POST',
     'login_url' => 'login',
     'register_url' => 'register',
     'password_reset_url' => 'password/reset',
     'password_email_url' => 'password/email',
-    'profile_url' => false,
+    'profile_url' => 'profile.edit', // o true si usas profile_url_enabled
 
     /*
     |--------------------------------------------------------------------------
@@ -788,18 +788,21 @@ return [
             'type' => 'sidebar-menu-search',
             'text' => 'search',
         ],
+        
         [
-            'text' => 'blog',
-            'url' => 'admin/blog',
-            'can' => 'manage-blog',
+            'text' => 'Dashboard',
+            'route' => 'dashboard',
+            'icon' => 'bi bi-speedometer2',
         ],
+
+        ['header' => 'CONFIGURACIÓN'],
         [
-            'text' => 'pages',
-            'url' => 'admin/pages',
-            'icon' => 'bi bi-file-earmark',
-            'label' => 4,
-            'label_color' => 'success',
+            'text' => 'Institución',
+            'route' => 'institution.edit',
+            'icon' => 'bi bi-building-gear',
+            'active' => ['institution/*'],
         ],
+
         ['header' => 'account_settings'],
         [
             'text' => 'profile',
@@ -811,61 +814,8 @@ return [
             'url' => 'admin/settings',
             'icon' => 'bi bi-lock',
         ],
-        [
-            'text' => 'multilevel',
-            'icon' => 'bi bi-share',
-            'submenu' => [
-                [
-                    'text' => 'level_one',
-                    'url' => '#',
-                ],
-                [
-                    'text' => 'level_one',
-                    'url' => '#',
-                    'submenu' => [
-                        [
-                            'text' => 'level_two',
-                            'url' => '#',
-                        ],
-                        [
-                            'text' => 'level_two',
-                            'url' => '#',
-                            'submenu' => [
-                                [
-                                    'text' => 'level_three',
-                                    'url' => '#',
-                                ],
-                                [
-                                    'text' => 'level_three',
-                                    'url' => '#',
-                                ],
-                            ],
-                        ],
-                    ],
-                ],
-                [
-                    'text' => 'level_one',
-                    'url' => '#',
-                ],
-            ],
-        ],
-        ['header' => 'labels'],
-        [
-            'text' => 'important',
-            'icon_color' => 'danger',
-            'url' => '#',
-        ],
-        [
-            'text' => 'warning',
-            'icon_color' => 'warning',
-            'url' => '#',
-        ],
-        [
-            'text' => 'information',
-            'icon_color' => 'info',
-            'url' => '#',
-        ],
     ],
+
 
     /*
     |--------------------------------------------------------------------------

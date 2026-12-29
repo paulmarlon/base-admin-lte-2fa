@@ -29,4 +29,18 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    public function adminlte_image(): string
+{
+    if (!empty($this->avatar_url)) {
+        return $this->avatar_url;
+    }
+
+    return 'https://ui-avatars.com/api/?' . http_build_query([
+        'name' => $this->name ?: 'U',
+        'background' => '0d6efd',
+        'color' => 'fff',
+        'rounded' => 'true',
+    ]);
+}
+
 }
