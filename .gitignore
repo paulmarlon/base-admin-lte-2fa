@@ -1,0 +1,29 @@
+# Entorno y secretos
+.env
+src/.env
+src/.env.*
+!src/.env.example
+
+# Dependencias
+src/vendor/
+src/node_modules/
+
+# Laravel storage y cachés
+src/storage/*.key
+src/storage/logs/*.log
+src/storage/framework/cache/data/*
+src/storage/framework/sessions/*
+src/storage/framework/views/*
+src/bootstrap/cache/*.php
+
+# Datos persistentes de contenedores (si existen en la carpeta)
+postgres/
+pgdata/
+data/
+*.sql
+*.dump
+
+# Sistema / editor
+.DS_Store
+.vscode/
+.idea/
