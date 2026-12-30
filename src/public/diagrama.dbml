@@ -28,7 +28,6 @@ Table users {
   deleted_at timestamp [null]
 
   Indexes {
-    email [unique, name: 'uq_users_email']
     status [name: 'idx_users_status']
     phone_e164 [unique, name: 'uq_users_phone_active', note: 'Parcial en PG: WHERE phone_e164 IS NOT NULL AND deleted_at IS NULL']
     email [name: 'uq_users_email_lower', note: 'Expresion/parcial en PG: ON users (LOWER(email)) WHERE deleted_at IS NULL']
@@ -53,7 +52,7 @@ Table sessions {
   user_id bigint [null, ref: > users.id, note: 'FK fk_sessions_user_id ON DELETE SET NULL']
   ip_address varchar(45) [null]
   user_agent text [null]
-  payload longtext [not null]
+  payload text [not null]
   two_factor_passed_at timestamp [null]
   last_activity int [not null]
 
@@ -86,7 +85,7 @@ Table cache_locks {
 Table jobs {
   id bigserial [pk, increment]
   queue varchar(255) [not null]
-  payload longtext [not null]
+  payload text [not null]
   attempts smallint [not null]
   reserved_at int [null]
   available_at int [not null]
@@ -103,7 +102,7 @@ Table job_batches {
   total_jobs int [not null]
   pending_jobs int [not null]
   failed_jobs int [not null]
-  failed_job_ids longtext [not null]
+  failed_job_ids text [not null]
   options text [null, note: 'mediumtext en MySQL/Laravel']
   cancelled_at int [null]
   created_at int [not null]
@@ -115,8 +114,8 @@ Table failed_jobs {
   uuid varchar(255) [unique, not null]
   connection varchar(255) [not null]
   queue varchar(255) [not null]
-  payload longtext [not null]
-  exception longtext [not null]
+  payload text [not null]
+  exception text [not null]
   failed_at timestamp [not null, default: `CURRENT_TIMESTAMP`]
 
   Indexes {
@@ -342,19 +341,22 @@ Table period_role_assignments {
 
 // ============================================================================
 // BLOQUE 5: CONFIGURACION DEL INSTITUTO / IDENTIDAD BASE
+// Migracion: 2026_12_29_042012_create_institution_settings_table
 // ============================================================================
 
 Table institution_settings {
   id bigserial [pk, increment]
-  name varchar(150) [not null, note: 'Nombre del instituto']
-  short_name varchar(50) [null, note: 'Sigla para el navbar de AdminLTE']
+  name varchar(150) [not null]
+  description text [null]
+  legal_identifier varchar(80) [null, note: 'Licencia, resolucion o NIT']
+  legal_identifier_type varchar(20) [null, note: 'CHECK chk_institution_legal_id_type: license | resolution | nit']
   address varchar(255) [null]
-  phone_e164 varchar(20) [null]
+  phone varchar(30) [null, note: 'Telefono institucional; validar E.164 si aplica']
   email varchar(190) [null]
-  website_url varchar(255) [null]
-  logo_path varchar(255) [null]
-  latitude decimal(10, 7) [null, note: 'Latitud GPS, ej. -16.4955000']
-  longitude decimal(10, 7) [null, note: 'Longitud GPS, ej. -68.1336000']
-  updated_at timestamp [null]
+  website varchar(255) [null]
+  logo varchar(255) [null, note: 'Ruta en storage/disk para logotipo de AdminLTE']
+  latitude decimal(10, 7) [null, note: 'CHECK chk_institution_latitude: latitude BETWEEN -90 AND 90']
+  longitude decimal(10, 7) [null, note: 'CHECK chk_institution_longitude: longitude BETWEEN -180 AND 180']
   created_at timestamp [null]
+  updated_at timestamp [null]
 }
